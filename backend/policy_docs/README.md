@@ -3,14 +3,13 @@
 This folder contains policy documents for different platforms.
 
 ## Supported Platforms:
-- YouTube Community Guidelines
 - TikTok Community Guidelines  
 - Instagram Community Guidelines
-- Twitter Community Guidelines
+- Twitter / X Community Guidelines
 
 ## File Format:
 - PDF files are supported
-- Documents should be named with platform name (e.g., Youtube:`support.google.com-policy.pdf`, Twitter(X)`.(X)Twitter.pdf`, Tiktok:`.TikTok.pdf`, Instagram:`.Instagram.pdf`)
+- Documents should be named with platform name (e.g., Twitter(X)`.(X)Twitter.pdf`, Tiktok:`.TikTok.pdf`, Instagram:`.Instagram.pdf`)
 - Documents will be automatically indexed when the server starts
 
 ## Adding New Documents:

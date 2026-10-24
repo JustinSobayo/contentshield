@@ -23,10 +23,10 @@ def test_rag():
     tiktok_context = rag_service.query("TikTok", "What are the rules regarding violent content and weapons?")
     print(f"TikTok Context (first 500 chars):\n{tiktok_context[:500]}...")
     
-    # 3. Test query for YouTube
-    print("\nQuerying for YouTube policies...")
-    youtube_context = rag_service.query("YouTube", "What is the policy on hate speech?")
-    print(f"YouTube Context (first 500 chars):\n{youtube_context[:500]}...")
+    # 3. Test query for Instagram
+    print("\nQuerying for Instagram policies...")
+    instagram_context = rag_service.query("Instagram", "What is the policy on hate speech?")
+    print(f"Instagram Context (first 500 chars):\n{instagram_context[:500]}...")
 
     # 4. Check if ChromaDB directory was created
     chroma_dir = os.path.join(os.getcwd(), "backend", "chroma_db")

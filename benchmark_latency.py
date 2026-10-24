@@ -38,7 +38,7 @@ def benchmark_comparative():
     # 3. RAG Retrieval
     from app.services.rag_service import rag_service
     start_rag = time.time()
-    _ = rag_service.query("youtube", "community guidelines")
+    _ = rag_service.query("tiktok", "community guidelines")
     rag_time = time.time() - start_rag
 
     print(f"\n| Operation | Old Method | New (Optimized) | Improvement |")

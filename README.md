@@ -15,7 +15,7 @@ Content Shield is built to make that first review faster. You upload a video, ch
 
 ## What The App Does
 
-- lets you choose a target platform: YouTube, TikTok, Instagram, or X
+- lets you choose a target platform: TikTok, Instagram, or X
 - uploads a video to the backend for analysis
 - uses Gemini to review the video
 - pulls platform policy context from local policy documents using retrieval

@@ -4,13 +4,6 @@ import { cn } from "@/lib/utils";
 
 const platforms = [
   {
-    id: 'youtube',
-    name: 'YouTube',
-    color: 'text-red-500',
-    bgColor: 'bg-red-50 hover:bg-red-100',
-    logo: '📺'
-  },
-  {
     id: 'tiktok',
     name: 'TikTok',
     color: 'text-black',
@@ -50,7 +43,7 @@ export default function PlatformSelector({
         Select Target Platform
       </h2>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {platforms.map((platform) => (
           <Button
             key={platform.id}

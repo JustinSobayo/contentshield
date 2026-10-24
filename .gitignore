@@ -34,3 +34,8 @@ backend/__pycache__
 # Misc
 docs/
 PERFORMANCE_OPTIMIZATIONS.md
+
+# Local eval / cost tooling (not part of the app deploy)
+benchmark_llm_costs.py
+eval/
+eval_retrieval.py

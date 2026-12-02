@@ -1,3 +1,19 @@
+# Content Shield — local stack (industry inference path)
+#
+# Primary local LLM: llama.cpp + pinned GGUFs in ./models (see models/manifest.json).
+# Users do NOT need Ollama.
+#
+# Apple Silicon (M2) Metal:
+#   Docker Desktop does not expose Metal to containers. For GPU benchmarks / prod-like
+#   local latency, run the API on the host (see docs/INFERENCE_PLATFORM.md) and only
+#   use Compose for redis (+ frontend). The backend service below is CPU-oriented
+#   (LLAMACPP_N_GPU_LAYERS=0) for convenience inside Docker.
+#
+# Setup:
+#   python scripts/download_models.py --ids llama3.2-8b-q4_k_m,llama3.2-8b-q5_k_m
+#   CMAKE_ARGS="-DGGML_METAL=on" pip install llama-cpp-python   # host / Metal
+#   python scripts/benchmark_inference.py
+
 services:
   backend:
     build:
@@ -9,13 +25,18 @@ services:
       - ./backend:/app
       - ./backend/chroma_db:/app/chroma_db
       - ./backend/policy_docs:/app/policy_docs
+      - ./models:/models
     environment:
       - FRONTEND_ORIGIN=http://localhost:8080
       - REDIS_URL=redis://redis:6379/0
+      - LLM_BACKEND=llamacpp
+      - LLAMACPP_MODELS_DIR=/models
+      - LLAMACPP_MODEL_ID=llama3.2-8b-q4_k_m
+      - LLAMACPP_N_GPU_LAYERS=0
+      - LLAMACPP_N_CTX=8192
     env_file:
       - ./backend/.env
-    restart: always
-
+    restart: unless-stopped
     depends_on:
       - redis
 
@@ -23,7 +44,7 @@ services:
     image: redis:alpine
     ports:
       - "6379:6379"
-    restart: always
+    restart: unless-stopped
 
   frontend:
     build:
@@ -41,3 +62,4 @@ services:
       - VITE_API_URL=http://localhost:8000
     depends_on:
       - backend
+    restart: unless-stopped

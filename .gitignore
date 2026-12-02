@@ -32,10 +32,22 @@ backend/chroma_db
 backend/__pycache__
 
 # Misc
-docs/
 PERFORMANCE_OPTIMIZATIONS.md
+
+# Keep architecture / inference docs tracked
+docs/*
+!docs/INFERENCE_PLATFORM.md
+!docs/LOCAL_INFERENCE_NOTES.md
+!docs/LOCAL_INFERENCE_TODAY.md
+!docs/METRICS_AND_40_PERCENT_CLAIM.md
 
 # Local eval / cost tooling (not part of the app deploy)
 benchmark_llm_costs.py
 eval/
 eval_retrieval.py
+
+# Pinned GGUF weights (download via scripts/download_models.py)
+models/*.gguf
+models/*.partial
+benchmarks/
+!benchmarks/.gitkeep

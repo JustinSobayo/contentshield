@@ -4,13 +4,19 @@ pydantic
 pydantic-settings
 python-dotenv
 python-multipart
+pytest
+httpx
 
 # Rate limiting
 slowapi
 redis
 
-# Google Gemini (Gen AI)
+# Google Gemini (Gen AI) — optional fallback / legacy multimodal
 google-genai
+
+# Local inference (llama.cpp). On Apple Silicon with Metal, prefer:
+#   CMAKE_ARGS="-DGGML_METAL=on" pip install llama-cpp-python
+llama-cpp-python>=0.3.0
 
 # LlamaIndex & RAG
 llama-index-core
